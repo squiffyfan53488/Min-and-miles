@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff8f1">
+<title>For Min ♡</title>
+<style>
+  :root { --ink:#59443e; --muted:#987c73; --pink:#e8a9a9; --cream:#fff8f1; --paper:#fffdf8; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100svh; display:grid; place-items:center; padding:28px 18px; color:var(--ink); background:radial-gradient(ellipse at 50% 35%, #fffdf9 0, #fff7f1 58%, #f8e9e3 100%); font-family:Georgia, 'Times New Roman', serif; overflow-x:hidden; }
+  .sprinkles { position:fixed; inset:0; pointer-events:none; opacity:.5; background-image:radial-gradient(#e9b9b1 1px, transparent 1.5px),radial-gradient(#d8c0a5 1px, transparent 1.5px); background-size:43px 43px,67px 67px; background-position:0 0,21px 29px; mask-image:linear-gradient(to bottom,transparent,#000 20%,#000 80%,transparent); }
+  main { width:min(100%,480px); text-align:center; position:relative; z-index:1; padding:36px 24px 30px; border:1px solid rgba(205,166,151,.35); border-radius:28px; background:rgba(255,253,249,.78); box-shadow:0 18px 60px rgba(116,76,62,.09); backdrop-filter:blur(8px); }
+  .tiny { font:11px/1.5 Arial,sans-serif; text-transform:uppercase; letter-spacing:.24em; color:#b58d83; }
+  h1 { font-size:clamp(29px,8vw,39px); font-weight:normal; line-height:1.15; margin:15px 0 10px; }
+  .intro { font-size:16px; line-height:1.6; color:var(--muted); margin:0 auto; max-width:310px; }
+  .cookie-wrap { height:210px; display:grid; place-items:center; margin:10px 0 0; position:relative; }
+  .cookie { border:0; padding:0; width:230px; height:180px; background:transparent; cursor:pointer; position:relative; transition:transform .25s ease; -webkit-tap-highlight-color:transparent; }
+  .cookie:hover { transform:translateY(-5px) rotate(-2deg); }
+  .cookie:focus-visible { outline:2px solid #bd8d83; outline-offset:8px; border-radius:20px; }
+  .cookie svg { width:100%; height:100%; overflow:visible; filter:drop-shadow(0 10px 7px rgba(122,76,44,.12)); }
+  .cookie .left,.cookie .right { transform-box:fill-box; transition:transform .8s cubic-bezier(.2,.8,.2,1); }
+  .cookie .left { transform-origin:90% 50%; }
+  .cookie .right { transform-origin:10% 50%; }
+  .cookie.open .left { transform:translate(-28px,-24px) rotate(-28deg); }
+  .cookie.open .right { transform:translate(28px,-24px) rotate(28deg); }
+  .hint { margin:0; min-height:24px; font-size:15px; color:var(--muted); opacity:0; transform:translateY(5px); transition:opacity .4s .55s,transform .4s .55s; }
+  .cookie-wrap.open + .hint { opacity:1; transform:translateY(0); }
+  .heart-link { position:absolute; z-index:2; left:50%; top:50%; width:76px; height:76px; transform:translate(-50%,12px) scale(.35); opacity:0; pointer-events:none; transition:transform .65s .25s cubic-bezier(.2,.8,.2,1),opacity .45s .25s; filter:drop-shadow(0 7px 9px rgba(181,111,113,.22)); }
+  .heart-link svg { width:100%; height:100%; display:block; }
+  .cookie-wrap.open .heart-link { transform:translate(-50%,-50%) scale(1); opacity:1; pointer-events:auto; }
+  .cookie-wrap.open .cookie { pointer-events:none; }
+  @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; animation:none!important; } }
+</style>
+</head>
+<body>
+<div class="sprinkles" aria-hidden="true"></div>
+<main>
+  <h1>For Min ♡</h1>
+  <div class="cookie-wrap">
+    <button class="cookie" id="cookie" type="button" aria-label="Open the fortune cookie">
+      <svg viewBox="0 0 240 180" role="img" aria-label="A golden fortune cookie">
+        <g class="left"><path d="M119 91 C91 36 42 32 27 68 C12 103 51 142 111 128 C126 124 133 108 119 91Z" fill="#e9b66f" stroke="#c88d4c" stroke-width="3"/><path d="M103 91 Q68 66 40 77 M103 105 Q69 116 49 103" fill="none" stroke="#f8d69c" stroke-width="4" stroke-linecap="round" opacity=".8"/></g>
+        <g class="right"><path d="M121 91 C149 36 198 32 213 68 C228 103 189 142 129 128 C114 124 107 108 121 91Z" fill="#efc47e" stroke="#c88d4c" stroke-width="3"/><path d="M137 91 Q172 66 200 77 M137 105 Q171 116 191 103" fill="none" stroke="#fbe0ad" stroke-width="4" stroke-linecap="round" opacity=".85"/></g>
+        <path d="M119 91 Q120 104 120 122" stroke="#bd8247" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <a class="heart-link" href="https://squiffyfan53488.github.io/Min-and-miles/" aria-label="Open the Min and Miles homepage">
+      <svg viewBox="0 0 100 100" role="img" aria-label="A pink heart">
+        <path d="M50 88 C41 79 10 57 10 33 C10 13 35 5 50 25 C65 5 90 13 90 33 C90 57 59 79 50 88Z" fill="#e99ca5" stroke="#cf7f8a" stroke-width="2.5"/>
+        <path d="M27 29 Q31 17 42 23" fill="none" stroke="#f9d5d7" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </a>
+  </div>
+  <p class="hint" aria-live="polite">Click the heart ♡</p>
+</main>
+<script>
+  const cookie = document.getElementById('cookie');
+  const cookieWrap = document.querySelector('.cookie-wrap');
+  cookie.addEventListener('click', () => cookieWrap.classList.add('open'));
+</script>
+</body>
+</html>
